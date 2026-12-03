@@ -114,62 +114,48 @@ if (location.hash) {
 }
 </script>
 
-<link rel="preload" as="image" href="assets/hero-windshield.webp">
+<link rel="preload" as="image" href="assets/hero-xmas.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/pretendard-subset.woff2" crossorigin>
 <style>
 @font-face{ font-family:'Pretendard'; src:url('assets/fonts/pretendard-subset.woff2') format('woff2'); font-weight:45 920; font-style:normal; font-display:swap; }
 /* ============================================================
-   urban scent track — 한 가지 글꼴(넓은 산세리프), 적은 색.
-   색은 샤쉐 제품에만 있다.
+   urban scent track — 2026-12 리뉴얼 (에디토리얼 톤)
+   한 가지 글꼴, 크림 배경, 트랙 색은 향 노트 한 줄에만.
    ============================================================ */
 :root{
-  color-scheme: light;
-  --ink:#111111;          /* 따뜻한 다크 브라운 */
-  --ink-2:#4a4a47;
-  --mute:#8b8a85;
-  --cream:#f3f1ec;
-  --line:rgba(17,17,17,.16);
-  --night:#0d0d0d;
-  --on-night:#f3f1ec;
-  --on-night-2:rgba(243,241,236,.58);
-  --line-night:rgba(243,241,236,.14);
-
-  --wide:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
-  --kr:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  --gut:clamp(20px,3.4vw,56px);
+  --ink:#1A1816; --ink-2:#5E574F; --mute:#6F6961; --soft:#A39C92;
+  --cream:#F3F0EA; --sand:#E8E3DA; --line:rgba(26,24,22,.12);
+  --c1:#C8502A; --c2:#2F86BE; --c3:#4E8F2A;
+  --f:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --pad:max(20px, calc((100% - 1200px) / 2));
 }
 *{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; }
-body{ margin:0; background:var(--cream); color:var(--ink); font-family:var(--wide); font-stretch:112%; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; word-break:keep-all; }
-img{ max-width:100%; display:block; }
+body{ margin:0; background:var(--cream); color:var(--ink); font-family:var(--f); -webkit-font-smoothing:antialiased; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word; overflow-x:clip; }
 a{ color:inherit; text-decoration:none; }
-button{ font:inherit; color:inherit; }
-:focus-visible{ outline:1.5px solid currentColor; outline-offset:4px; }
+img{ display:block; max-width:100%; }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.wrap{ width:100%; max-width:1200px; margin:0 auto; }
+.lbl{ font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+.mute{ color:var(--mute); }
+.soft{ color:var(--soft); }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:18px; height:52px; padding:0 26px; border-radius:999px; font-size:14px; font-weight:600; border:1px solid var(--ink); transition:background .25s, color .25s; white-space:nowrap; }
+.btn.solid{ background:var(--ink); color:var(--cream); }
+.btn.solid:hover{ background:transparent; color:var(--ink); }
+.btn.line:hover{ background:var(--ink); color:var(--cream); }
+.btns{ display:flex; gap:10px; flex-wrap:wrap; }
+.sec-top{ display:flex; justify-content:space-between; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--ink); }
 
-/* 작은 대문자 라벨: 사이트 전체에서 이 한 가지만 쓴다 */
-.lbl{ font:700 11px/1.35 var(--wide); font-stretch:118%; letter-spacing:-.01em; text-transform:uppercase; }
-.kr{ font-family:var(--kr); font-stretch:normal; }
+/* 헤더 */
+.nav{ position:sticky; top:0; z-index:50; display:flex; justify-content:space-between; align-items:center; gap:24px; height:68px; padding:0 max(56px, var(--pad)); background:rgba(243,240,234,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+.nav nav, .nav .nav-right{ display:flex; gap:28px; font-size:13px; font-weight:500; }
+.nav .brand{ font-size:18px; font-weight:650; letter-spacing:-.04em; }
+.nav a:hover{ color:var(--ink-2); }
 
-/* ---------- NAV ---------- */
-.nav{
-  position:fixed; inset:0 0 auto 0; z-index:60; display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
-  padding:calc(env(safe-area-inset-top,0px) + 20px) var(--gut) 20px; color:#fff; transition:color .4s ease;
-  font:600 12.5px/1 var(--wide); font-stretch:112%;
-}
-.nav::before{ content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition:opacity .4s ease; background:rgba(243,241,236,.78); backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2); border-bottom:1px solid rgba(17,17,17,.08); }
-.nav.tone-light{ color:var(--ink); }
-.nav.tone-light::before{ opacity:1; }
-.nav-left, .nav-right{ display:flex; gap:28px; }
-.nav-right{ justify-content:flex-end; }
-.nav a{ opacity:.9; transition:opacity .2s ease; }
-.nav a:hover{ opacity:.55; }
-.brand{ font:600 17px/1 var(--wide); font-stretch:125%; letter-spacing:-.04em; white-space:nowrap; opacity:1 !important; }
-
-/* ---------- 하단 플로팅 (Shop + Sound) ---------- */
+/* 플로팅 독 (쇼핑 + 브랜드 음악) */
 .dock{ position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom,0px) + 22px); z-index:60; display:flex; gap:6px; transform:translate(-50%,24px); opacity:0; pointer-events:none; transition:transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s ease; }
 .dock.show{ transform:translate(-50%,0); opacity:1; pointer-events:auto; }
-.dock-shop{ display:flex; align-items:center; white-space:nowrap; height:46px; padding:0 22px; border-radius:999px; background:#fff; color:var(--ink); font:600 13px/1 var(--wide); font-stretch:112%; box-shadow:0 8px 30px rgba(10,10,10,.16); }
+.dock-shop{ display:flex; align-items:center; white-space:nowrap; height:46px; padding:0 22px; border-radius:999px; background:#fff; color:var(--ink); font-size:13px; font-weight:600; box-shadow:0 8px 30px rgba(10,10,10,.16); }
 .dock-sound{ width:46px; height:46px; border-radius:50%; border:0; background:#fff; color:var(--ink); display:grid; place-items:center; cursor:pointer; box-shadow:0 8px 30px rgba(10,10,10,.16); }
 .eq{ display:flex; align-items:flex-end; gap:2px; height:12px; }
 .eq i{ width:2px; height:4px; background:currentColor; border-radius:1px; }
@@ -179,447 +165,178 @@ button{ font:inherit; color:inherit; }
 .dock-sound[aria-pressed="true"] .eq i:nth-child(4){ animation-delay:-.15s; }
 @keyframes eq{ 0%,100%{ height:4px; } 50%{ height:12px; } }
 
-/* ---------- HERO → IDEA (한 장면으로 이어짐) ---------- */
-.hero{ position:relative; height:470vh; background:var(--night); color:#fff; }
-.stage{ position:sticky; top:0; height:100vh; height:100svh; min-height:560px; overflow:hidden; }
-.hero-img{ position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:50% 0%; will-change:transform,opacity; }
-.hero-img{ -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-composite:intersect; }
-.photo-layer{ position:absolute; inset:0; will-change:transform,opacity; }
-.hang{ position:absolute; aspect-ratio:1024 / 1880; transform-origin:50% 0; animation:hangSway 5s ease-in-out infinite alternate; }
-.hang img{ position:absolute; inset:0; width:100%; height:100%; max-width:none; opacity:0; z-index:1; }
-.hang img.on{ opacity:1; z-index:1; }
-.hang img.in{ z-index:2; animation:hangIn .5s ease forwards; }
-@keyframes hangIn{ from{ opacity:0; } to{ opacity:1; } }
-@keyframes hangSway{ from{ transform:rotate(-2.4deg); } to{ transform:rotate(2.4deg); } }
-.shade-top{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(0,0,0,.36),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 62%,rgba(0,0,0,.48)); }
-.shade-city{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,.62) 55%,rgba(10,10,10,.86)); opacity:0; }
-.fade{ will-change:opacity; }
-.hero-topline{ position:absolute; left:var(--gut); right:var(--gut); top:calc(env(safe-area-inset-top,0px) + 88px); display:flex; justify-content:space-between; opacity:.85; }
-.hero h1{ position:absolute; inset:0; margin:0; pointer-events:none; font-weight:500; font-stretch:125%; letter-spacing:-.045em; line-height:.86; font-size:clamp(58px,9.6vw,168px); }
-.hero h1 > span{ position:absolute; will-change:transform,opacity; }
-.hero h1 .soft{ position:static; color:rgba(255,255,255,.6); }
-.t-left{ left:var(--gut); top:29%; }
-.t-right{ right:var(--gut); top:47%; text-align:right; }
-.hero-caption{ position:absolute; left:var(--gut); bottom:118px; }
-.hero-caption p{ margin:0 0 10px; font:600 clamp(18px,1.5vw,21px)/1.45 var(--kr); letter-spacing:-.03em; }
-.hero-caption span{ font:500 13px/1.6 var(--kr); opacity:.75; }
-.hero-scroll{ position:absolute; right:var(--gut); bottom:124px; display:flex; align-items:center; gap:14px; }
-.hero-scroll i{ width:1px; height:30px; background:currentColor; opacity:.75; transform-origin:top; animation:drop 2.4s cubic-bezier(.6,0,.2,1) infinite; }
-@keyframes drop{ 0%{ transform:scaleY(0); } 45%{ transform:scaleY(1); } 100%{ transform:scaleY(1); opacity:0; } }
-.hero-bottom{ position:absolute; left:var(--gut); right:var(--gut); bottom:calc(env(safe-area-inset-bottom,0px) + 26px); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; padding-top:16px; border-top:1px solid rgba(255,255,255,.26); }
-.hero-bottom .lbl{ opacity:.8; }
-.selectors{ display:flex; gap:26px; font:600 13px/1 var(--wide); font-stretch:112%; }
-.selectors a{ display:flex; gap:9px; align-items:baseline; opacity:.9; }
-.selectors a span{ font-size:10px; opacity:.6; }
-.selectors a:hover{ opacity:.6; }
+/* 첫 화면 — 사진은 왼쪽으로 옮기고 오른쪽 빈 곳은 커튼 색으로 이어짐 */
+.hero{ position:relative; height:max(720px, min(880px, calc(100vh - 68px))); overflow:hidden; background:#FBF9F6; }
+.hero-photo{ position:absolute; top:0; left:-12%; width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.hero-fade{ position:absolute; top:0; bottom:0; left:calc(88% - 220px); width:222px; background:linear-gradient(90deg, rgba(251,249,246,0) 0%, #FBF9F6 100%); }
+.hero-copy{ position:absolute; top:0; bottom:0; right:max(56px, var(--pad)); width:440px; display:flex; flex-direction:column; justify-content:center; gap:22px; padding-bottom:150px; }
+.hero h1{ margin:0; font-size:92px; line-height:.94; font-weight:600; letter-spacing:-.06em; white-space:nowrap; }
+.hero .lead{ margin:12px 0 0; font-size:20px; line-height:1.6; font-weight:600; letter-spacing:-.03em; }
+.hero .sub{ margin:0; font-size:15px; line-height:1.8; color:var(--ink-2); }
+.hero .btns{ margin-top:8px; }
 
-/* 도시에 도착한 뒤: The idea */
-.idea{ position:absolute; left:var(--gut); right:var(--gut); bottom:calc(env(safe-area-inset-bottom,0px) + 104px); display:grid; grid-template-columns:repeat(12,1fr); gap:0 24px; align-items:end; color:var(--on-night); }
-.idea > *{ opacity:0; will-change:opacity,transform; }
-.idea-top{ grid-column:1 / -1; display:flex; justify-content:space-between; padding-bottom:16px; margin-bottom:clamp(28px,4vw,56px); border-bottom:1px solid var(--line-night); }
-.idea-top .kr{ font:500 13px/1.3 var(--kr); color:var(--on-night-2); }
-.idea h2{ grid-column:1 / span 8; margin:0; font:500 clamp(40px,5.4vw,88px)/1.12 var(--kr); letter-spacing:-.055em; }
-.idea h2 span{ color:var(--on-night-2); }
-.idea-side{ grid-column:9 / span 4; display:grid; gap:18px; padding-bottom:10px; }
-.idea-side p{ margin:0; font:500 15px/1.8 var(--kr); letter-spacing:-.01em; }
-.idea-side p.m{ color:var(--on-night-2); font-size:14px; }
-.idea-side a{ display:inline-flex; justify-content:space-between; gap:18px; padding:14px 0; border-top:1px solid var(--line-night); font:600 14px/1 var(--kr); pointer-events:auto; }
-.anchor{ position:absolute; left:0; width:1px; height:1px; }
+/* 소개 */
+.idea{ padding:140px max(56px, var(--pad)); border-top:1px solid var(--line); }
+.idea .wrap{ display:flex; flex-direction:column; gap:40px; }
+.split{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center; }
+.idea h2{ margin:0; font-size:56px; line-height:1.2; font-weight:600; letter-spacing:-.05em; }
+.idea .txt{ font-size:16px; line-height:1.85; color:var(--ink-2); padding-top:10px; }
+.idea .txt p{ margin:0; } .idea .txt p + p{ margin-top:16px; }
 
-/* ============ 아래 섹션 (이전 구성: 라벨 줄 · 그리드 · 스펙 표) ============ */
-.wrap{ max-width:1440px; margin:0 auto; padding-inline:var(--gut); }
-.section{ padding-block:clamp(96px,11vw,168px); }
-.section.tight{ padding-top:0; }
-.section-top{ display:flex; justify-content:space-between; gap:16px; padding-bottom:16px; border-bottom:1px solid var(--line); }
-.section-top .lbl{ white-space:nowrap; }
-.section-top .lbl:last-child{ color:var(--mute); }
-.h2{ margin:0; font-weight:500; font-stretch:112%; font-size:clamp(38px,4.8vw,74px); line-height:1.02; letter-spacing:-.035em; }
-.h2.k{ font-family:var(--kr); font-stretch:normal; line-height:1.2; letter-spacing:-.05em; }
-.h2 .soft{ color:var(--mute); }
-.body{ margin:0; font:500 15px/1.85 var(--kr); color:var(--ink-2); letter-spacing:-.01em; }
-.lead{ margin:0; font:600 clamp(18px,1.5vw,21px)/1.45 var(--kr); letter-spacing:-.035em; }
-.after-top{ margin-top:clamp(48px,6vw,96px); }
-.grid12{ display:grid; grid-template-columns:repeat(12,1fr); gap:0 24px; }
+/* 트랙 */
+.tracks{ padding:0 max(56px, var(--pad)) 40px; }
+.track{ padding:96px 0; border-bottom:1px solid var(--line); }
+.track:last-child{ border-bottom:0; }
+.track.rev .ph{ order:2; }
+.ph{ border-radius:6px; overflow:hidden; aspect-ratio:4 / 5; background:var(--sand); }
+.ph img{ width:100%; height:100%; object-fit:cover; }
+.t-copy{ display:flex; flex-direction:column; gap:20px; }
+.t-copy h3{ margin:0; font-size:64px; line-height:1; font-weight:600; letter-spacing:-.055em; }
+.t-copy .notes{ margin:0; font-size:15px; font-weight:600; }
+.t-copy .lead{ margin:8px 0 0; font-size:20px; font-weight:600; letter-spacing:-.03em; }
+.t-copy .body{ margin:0; font-size:15px; line-height:1.85; color:var(--ink-2); }
+.t-meta{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:14px; }
+.t-meta .m{ color:var(--ink-2); }
+.t-meta .m a{ text-decoration:underline; text-underline-offset:3px; }
+.t-meta .p{ font-weight:650; white-space:nowrap; }
+.t-meta .p small{ font-weight:500; color:var(--mute); font-size:12px; }
 
-.btn{ display:inline-flex; align-items:center; justify-content:space-between; gap:26px; height:52px; padding:0 22px; font:600 14px/1 var(--kr); letter-spacing:-.01em; border:1px solid var(--ink); transition:background .25s ease, color .25s ease; }
-.btn.solid{ background:var(--ink); color:var(--cream); }
-.btn.solid:hover{ background:transparent; color:var(--ink); }
-.btn.line:hover{ background:var(--ink); color:var(--cream); }
+/* 제품 특징 */
+.details{ background:var(--ink); color:var(--cream); padding:88px max(56px, var(--pad)); }
+.grid4{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; }
+.detail{ display:flex; flex-direction:column; gap:14px; padding-top:20px; border-top:1px solid rgba(243,240,234,.24); }
+.detail .n{ font-size:12px; color:var(--soft); }
+.detail p{ margin:0; font-size:16px; font-weight:500; }
 
-/* 01 TRACKS — 앨범 뒷면처럼: 어두운 트랙리스트 → 트랙마다 한 장(chapter) */
-:root{ --stone:#e9e7e1; --stone-2:#e2e0da; }
-.dark-band{ background:var(--night); color:var(--on-night); }
-.dark-band .section-top{ border-color:var(--line-night); }
-.dark-band .section-top .lbl:last-child{ color:var(--on-night-2); }
-.dark-band .body{ color:var(--on-night-2); }
-.dark-band .h2 .soft{ color:var(--on-night-2); }
+/* 기업·단체 선물 */
+.gift{ background:var(--sand); padding:112px max(56px, var(--pad)) 120px; }
+.gift .wrap{ display:flex; flex-direction:column; gap:56px; }
+.gift-grid{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:72px; align-items:end; }
+.gift-copy{ display:flex; flex-direction:column; gap:24px; }
+.gift h2{ margin:0; font-size:62px; line-height:1; font-weight:600; letter-spacing:-.06em; }
+.gift h2 .soft{ color:#8E877D; }
+.gift .body{ margin:0; font-size:16px; line-height:1.85; color:var(--ink-2); }
+.gift-photo{ border-radius:6px; overflow:hidden; aspect-ratio:2 / 1; }
+.gift-photo img{ width:100%; height:100%; object-fit:cover; }
+.gift-points{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; margin:0; padding:0; list-style:none; }
+.gift-points li{ display:flex; flex-direction:column; gap:10px; padding-top:20px; border-top:1px solid rgba(26,24,22,.2); }
+.gift-points .n{ font-size:12px; color:#8E877D; }
+.gift-points b{ font-size:18px; font-weight:650; letter-spacing:-.03em; }
+.gift-points span:last-child{ font-size:14px; line-height:1.7; color:var(--ink-2); }
+.gift-note{ margin:-24px 0 0; font-size:13px; color:var(--mute); }
+.gift-note a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
 
-.tracklist-sec{ padding-block:clamp(88px,10vw,140px) clamp(72px,8vw,112px); }
-.tracklist-head h2{ grid-column:1 / span 7; }
-.tracklist-head p{ grid-column:9 / span 4; align-self:end; }
-.tracklist{ margin:clamp(48px,6vw,80px) 0 0; padding:0; list-style:none; border-top:1px solid var(--line-night); }
-.tracklist a{ display:grid; grid-template-columns:72px 1.3fr 1fr 1fr 120px 28px; align-items:center; gap:16px; padding:22px 0; border-bottom:1px solid var(--line-night); transition:padding .35s cubic-bezier(.2,.8,.2,1), background .35s ease; }
-.tracklist a:hover{ padding-inline:14px; background:rgba(243,241,236,.04); }
-.tracklist .n{ font:500 13px/1 var(--wide); font-stretch:112%; color:var(--on-night-2); font-variant-numeric:tabular-nums; }
-.tracklist .t{ font:500 clamp(22px,2.2vw,34px)/1 var(--wide); font-stretch:120%; letter-spacing:-.035em; }
-.tracklist .m{ font:700 11px/1.3 var(--wide); font-stretch:118%; text-transform:uppercase; color:var(--on-night-2); }
-.tracklist .k{ font:500 13.5px/1.4 var(--kr); color:var(--on-night-2); }
-.tracklist .p{ font:600 14px/1 var(--wide); font-stretch:112%; text-align:right; font-variant-numeric:tabular-nums; }
-.tracklist .go{ text-align:right; }
-
-.chapter{ position:relative; overflow:hidden; }
-.chapter.c1, .chapter.c2, .chapter.c3{ background:var(--cream); }
-.chapter-bar{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; padding-block:18px; border-bottom:1px solid var(--line); }
-.chapter-bar .lbl:nth-child(2){ font-size:12px; }
-.chapter-bar .lbl:last-child{ text-align:right; color:var(--mute); }
-.track{ padding-block:clamp(56px,6vw,96px) clamp(64px,7vw,110px); align-items:center; }
-
-/* 샤쉐 뒤: LP 홈 무늬(브랜드 모티프, 색 없이) */
-.plate{ grid-column:1 / span 6; position:relative; display:grid; place-items:center; aspect-ratio:1 / 1; max-height:640px; }
-.plate::before{ content:none; display:none; }
-.plate{ display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.plate::after{ content:""; display:block; width:clamp(150px,15vw,220px); height:16px; margin-top:22px; border-radius:50%; background:radial-gradient(closest-side, rgba(20,20,20,.22), rgba(20,20,20,0)); animation:shadowSway 7s ease-in-out infinite alternate; }
-@keyframes shadowSway{ from{ transform:translateX(-4px) scaleX(.98); } to{ transform:translateX(4px) scaleX(1.02); } }
-@keyframes spin{ to{ transform:rotate(360deg); } }
-.plate img{ position:relative; z-index:1; width:clamp(200px,21vw,300px); height:auto; transform-origin:50% 2%; animation:sway 7s ease-in-out infinite alternate;
-  filter:drop-shadow(0 18px 22px rgba(20,20,20,.16)) drop-shadow(0 3px 5px rgba(20,20,20,.08)); }
-@keyframes sway{ from{ transform:rotate(-1.6deg); } to{ transform:rotate(1.8deg); } }
-.track-copy{ grid-column:8 / span 5; display:flex; flex-direction:column; gap:18px; }
-.track.flip .plate{ grid-column:7 / span 6; grid-row:1; }
-.track.flip .track-copy{ grid-column:1 / span 5; grid-row:1; }
-.track-copy .lbl{ color:var(--mute); }
-.track-copy h3{ margin:0; font-weight:500; font-stretch:118%; font-size:clamp(38px,3.8vw,62px); line-height:1; letter-spacing:-.04em; }
-.track-copy .en{ margin:-8px 0 0; font:500 14px/1.4 var(--wide); font-stretch:108%; color:var(--mute); }
-.track-copy .lead{ margin-top:10px; }
-.tags{ margin:0; display:flex; flex-wrap:wrap; gap:6px; }
-.tags span{ padding:7px 12px; border-radius:999px; background:rgba(17,17,17,.06); font:500 12.5px/1 var(--kr); color:var(--ink-2); }
-.music{ display:flex; align-items:center; gap:12px; font:500 14px/1.5 var(--kr); color:var(--ink-2); }
-.music b{ display:grid; place-items:center; width:30px; height:30px; flex:none; border-radius:50%; background:var(--ink); color:var(--cream); font-size:9px; padding-left:2px; }
-.music a{ color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
-.notes{ margin-top:4px; }
-.notes summary{ list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:12px; padding:4px 0; font:700 11px/1.35 var(--wide); font-stretch:118%; text-transform:uppercase; }
-.notes summary::-webkit-details-marker{ display:none; }
-.notes summary i{ display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid rgba(17,17,17,.3); font:400 15px/1 var(--wide); font-style:normal; transition:transform .3s ease, background .25s ease, color .25s ease; }
-.notes[open] summary i{ transform:rotate(45deg); background:var(--ink); color:var(--cream); border-color:var(--ink); }
-.notes dl{ margin:16px 0 0; display:grid; gap:10px; padding:18px 20px; background:rgba(17,17,17,.05); border-radius:14px; }
-.notes dl div{ display:grid; grid-template-columns:70px 1fr; gap:12px; align-items:baseline; }
-.notes dt{ font:700 10px/1.6 var(--wide); font-stretch:118%; text-transform:uppercase; color:var(--mute); }
-.notes dd{ margin:0; font:500 13.5px/1.6 var(--wide); font-stretch:106%; }
-.buy{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:10px; padding-top:22px; border-top:1px solid var(--line); }
-.price{ font:600 24px/1 var(--wide); font-stretch:115%; letter-spacing:-.05em; }
-.price small{ display:block; margin-top:7px; font:500 12px/1 var(--wide); font-stretch:100%; letter-spacing:0; color:var(--mute); }
-.buy-actions{ display:flex; gap:8px; flex-wrap:wrap; }
-
-/* 02 DETAILS — 여백 없이 꽉 찬 어두운 띠 */
-.details-band{ padding-block:clamp(40px,4.5vw,64px); }
-.details-grid{ display:grid; grid-template-columns:repeat(4,1fr); }
-.detail{ display:grid; grid-template-columns:auto 1fr; gap:6px 18px; align-items:start; padding:6px clamp(16px,2vw,32px); border-left:1px solid var(--line-night); }
-.detail:first-child{ border-left:0; padding-left:0; }
-.detail .num{ grid-row:span 2; font:500 clamp(34px,3.2vw,50px)/.85 var(--wide); font-stretch:125%; letter-spacing:-.04em; color:var(--on-night); }
-.detail .lbl{ color:var(--on-night-2); padding-top:2px; }
-.detail p{ margin:0; font:600 15px/1.45 var(--kr); letter-spacing:-.03em; }
-
-/* 03 COLLECTION */
-.collection{ background:var(--stone); }
-.collection-head{ text-align:center; display:grid; justify-items:center; gap:18px; }
-.collection-head .h2{ font-size:clamp(40px,5.4vw,84px); }
-.collection-head .body{ max-width:none; }
-.set-desc span{ display:block; }
-.m-br{ display:none; }
-.set-desc span:first-child{ font-family:var(--wide); font-stretch:108%; color:var(--ink); margin-bottom:4px; }
-.trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px,3vw,48px); max-width:1100px; margin:clamp(56px,7vw,100px) auto 0; }
-.trio a{ display:grid; justify-items:center; gap:22px; text-align:center; }
-.trio figure{ margin:0; position:relative; width:100%; display:grid; place-items:center; padding-bottom:28px; }
-.trio figure::after{ content:""; position:absolute; left:50%; bottom:6px; width:62%; height:16px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side, rgba(20,20,20,.2), transparent); }
-.trio img{ width:min(64.8%,207px); height:auto; transform-origin:50% 2%; transition:transform .8s cubic-bezier(.2,.8,.2,1); filter:drop-shadow(0 26px 30px rgba(20,20,20,.2)) drop-shadow(0 4px 6px rgba(20,20,20,.08)); }
-.trio a:hover img{ transform:translateY(-8px) rotate(-1.5deg); }
-.trio .lbl{ color:var(--mute); }
-.trio strong{ display:block; margin-top:6px; font-weight:500; font-stretch:118%; font-size:clamp(20px,1.8vw,26px); letter-spacing:-.055em; }
-.trio span.kr{ font:500 13px/1.5 var(--kr); color:var(--ink-2); }
-.collection-bar{ max-width:1100px; margin:clamp(56px,6vw,88px) auto 0; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; padding:22px 22px 22px 30px; background:var(--cream); border-radius:999px; }
-.collection-bar p{ margin:0; font:600 16px/1.5 var(--kr); letter-spacing:-.03em; }
-.collection-bar p span{ margin-left:12px; font:500 13px/1 var(--wide); color:var(--mute); letter-spacing:0; }
-.collection-bar .btn{ border-radius:999px; }
-
-/* 04 GIVING — 현재 사이트 구도: 오른쪽 사진이 배경색으로 스며듦 */
+/* 기부 — 기존 사이트 방식: 사진이 배경색으로 번짐 */
 .giving{ position:relative; overflow:hidden; background:var(--cream); }
-.giving-photo{ position:absolute; top:0; right:0; bottom:0; width:50%; background:url('assets/giving-kids.webp') right 38% / cover no-repeat; }
-.giving-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--cream) 0%, rgba(243,241,236,.55) 26%, rgba(243,241,236,0) 58%); }
-.giving-inner{ position:relative; z-index:1; padding-block:clamp(120px,12vw,180px); }
-.giving-body{ max-width:700px; display:grid; gap:0; }
-.giving-body .lbl{ color:var(--mute); }
-.giving-lead{ margin:22px 0 0; font:600 clamp(15px,1.25vw,17px)/1.75 var(--kr); letter-spacing:-.02em; }
+.giving-photo{ position:absolute; top:0; right:0; bottom:0; width:50%; }
+.giving-photo img{ width:100%; height:100%; object-fit:cover; object-position:right 38%; }
+.giving-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--cream) 0%, rgba(243,240,234,.55) 26%, rgba(243,240,234,0) 58%); }
+.giving-inner{ position:relative; padding:160px max(56px, var(--pad)); }
+.giving-body{ max-width:700px; display:flex; flex-direction:column; }
+.giving-lead{ margin:22px 0 0; font-size:17px; line-height:1.75; font-weight:600; letter-spacing:-.02em; }
 .giving-lead b{ font-weight:700; }
-.giving-head{ margin:28px 0 0; font:600 clamp(26px,2.6vw,40px)/1.4 var(--kr); letter-spacing:-.045em; }
-.giving-sub{ margin:18px 0 0; font:500 clamp(15px,1.25vw,17px)/1.8 var(--kr); color:var(--ink-2); }
-.giving-note{ justify-self:start; margin:34px 0 0; padding-top:14px; border-top:1px solid var(--line); font:500 13px/1.6 var(--kr); color:var(--mute); font-variant-numeric:tabular-nums; }
+.giving-head{ margin:28px 0 0; font-size:40px; line-height:1.4; font-weight:600; letter-spacing:-.045em; }
+.giving-sub{ margin:18px 0 0; font-size:17px; line-height:1.8; font-weight:500; color:var(--ink-2); }
+.giving-note{ align-self:flex-start; margin:34px 0 0; padding-top:14px; border-top:1px solid rgba(26,24,22,.14); font-size:13px; line-height:1.6; color:var(--mute); }
 
-/* 05 FAQ */
-.faq-sec{ background:var(--stone); }
-.faq-grid > .h2{ grid-column:1 / span 4; font-size:clamp(32px,3.6vw,54px); }
-.faq-list{ grid-column:6 / span 7; }
-.faq-item{ border-bottom:1px solid rgba(17,17,17,.1); }
-.faq-item summary{ list-style:none; cursor:pointer; display:grid; grid-template-columns:44px 1fr 20px; gap:12px; align-items:baseline; padding:22px 0; font:600 16px/1.5 var(--kr); letter-spacing:-.02em; }
+/* FAQ */
+.faq{ padding:140px max(56px, var(--pad)); border-top:1px solid var(--line); }
+.faq .wrap{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:24px; }
+.faq h2{ margin:16px 0 0; font-size:40px; font-weight:600; letter-spacing:-.05em; }
+.faq-list{ border-top:1px solid var(--ink); }
+.faq-item{ border-bottom:1px solid var(--line); }
+.faq-item summary{ list-style:none; display:flex; align-items:baseline; gap:0; padding:22px 0; font-size:17px; font-weight:600; cursor:pointer; }
 .faq-item summary::-webkit-details-marker{ display:none; }
-.faq-item summary i{ font:600 11px/1 var(--wide); font-style:normal; color:var(--mute); }
-.faq-item summary::after{ content:"+"; font:300 22px/1 var(--wide); justify-self:end; transition:transform .3s ease; }
-.faq-item[open] summary::after{ transform:rotate(45deg); }
-.faq-a{ padding:0 32px 24px 56px; display:grid; gap:10px; }
-.faq-a p{ margin:0; font:500 14.5px/1.8 var(--kr); color:var(--ink-2); }
-.cert{ margin:22px 0 0; font:500 12px/1.5 var(--kr); color:var(--mute); }
+.faq-item summary i{ font-style:normal; color:var(--soft); width:36px; flex:none; font-size:13px; font-weight:500; }
+.faq-item summary::after{ content:"+"; flex:none; margin-left:auto; padding-left:16px; font-weight:500; }
+.faq-item[open] summary::after{ content:"–"; }
+.faq-a{ padding:0 0 24px 36px; font-size:15px; line-height:1.85; color:var(--ink-2); }
+.faq-a p{ margin:0; } .faq-a p + p{ margin-top:10px; }
+.cert{ margin:20px 0 0; font-size:12px; color:var(--mute); }
 
-/* FOOTER */
-footer{ background:var(--night); color:var(--on-night); padding-block:clamp(96px,11vw,168px) calc(env(safe-area-inset-bottom,0px) + 96px); overflow:hidden; }
-footer .section-top{ border-color:var(--line-night); }
-footer .section-top .lbl:last-child{ color:var(--on-night-2); }
-.footer-top{ align-items:end; }
-.footer-top h2{ grid-column:1 / span 8; margin:0; font-weight:500; font-stretch:125%; font-size:clamp(48px,7vw,120px); line-height:.92; letter-spacing:-.045em; }
-.footer-links{ grid-column:10 / span 3; display:grid; gap:4px; }
-.footer-links a{ display:flex; justify-content:space-between; padding:10px 0; font:600 13.5px/1 var(--wide); font-stretch:110%; transition:padding .25s ease; }
-.footer-links a:hover{ padding-left:6px; }
-.legal{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-top:clamp(64px,8vw,112px); padding-top:24px; border-top:1px solid var(--line-night); }
-.legal p{ margin:0; font:500 12.5px/1.8 var(--kr); color:var(--on-night-2); }
-.legal a{ font:600 12.5px/1 var(--kr); }
-.wordmark{ margin-top:clamp(40px,6vw,88px); padding-inline:var(--gut); font-weight:500; font-stretch:125%; letter-spacing:-.045em; line-height:1.08; white-space:nowrap; text-align:center; font-size:calc((100vw - 2 * var(--gut)) / 9.5); color:var(--on-night); user-select:none; }
-.footer-end{ display:flex; justify-content:space-between; gap:16px; margin-top:18px; color:var(--on-night-2); }
+/* 푸터 */
+footer{ background:var(--ink); color:var(--cream); padding:96px max(56px, var(--pad)) 40px; }
+footer .wrap{ display:flex; flex-direction:column; gap:56px; }
+.f-top{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
+.f-mark{ font-size:120px; line-height:.9; font-weight:600; letter-spacing:-.06em; }
+.f-mark span{ color:var(--mute); }
+.f-links{ display:flex; flex-direction:column; min-width:280px; }
+.f-links a{ display:flex; justify-content:space-between; gap:24px; padding:14px 0; border-bottom:1px solid rgba(243,240,234,.2); font-size:14px; }
+.f-links a:hover{ color:var(--soft); }
+.legal{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; padding-top:24px; border-top:1px solid rgba(243,240,234,.2); font-size:12px; line-height:1.8; color:var(--soft); }
+.legal p{ margin:0; }
+.legal a{ color:var(--cream); }
 
-
-/* 푸터: 줄 단위 / 글자 단위 등장 */
-.js .lines .ln{ display:block; overflow:hidden; padding-bottom:.08em; margin-bottom:-.08em; }
-.js .lines .ln > span{ display:block; transform:translateY(108%); transition:transform 1.05s cubic-bezier(.2,.8,.2,1); transition-delay:calc(var(--i,0) * 110ms); }
-.js .lines.in .ln > span{ transform:none; }
-.js .wordmark{ overflow:hidden; }
-.js .wordmark .ch{ display:inline-block; transform:translateY(105%); opacity:0; transition:transform 1s cubic-bezier(.2,.8,.2,1), opacity 1s ease; transition-delay:calc(var(--i,0) * 45ms); }
-.js .wordmark.in .ch{ transform:none; opacity:1; }
-
-/* ===== 요소·배경 애니메이션 ===== */
-/* A. 트랙리스트: 오른쪽에 반쯤 걸친 큰 LP가 천천히 회전 + 트랙마다 이퀄라이저 */
-.tracklist-sec{ position:relative; overflow:hidden; }
-.tracklist-sec .wrap{ position:relative; z-index:1; }
-.big-vinyl{ position:absolute; right:-18vw; top:50%; width:min(62vw,860px); aspect-ratio:1; transform:translateY(-50%); pointer-events:none; z-index:0; opacity:.55; }
-.big-vinyl i{ position:absolute; inset:0; border-radius:50%; animation:spin 24s linear infinite;
-  background:
-    radial-gradient(circle, #0d0d0d 0 3%, #2a2a2a 3.2% 16%, transparent 16.3%),
-    repeating-radial-gradient(circle, rgba(255,255,255,.045) 0 1px, transparent 1.5px 5px),
-    conic-gradient(from 20deg, rgba(255,255,255,.10), rgba(255,255,255,0) 12%, rgba(255,255,255,.07) 25%, rgba(255,255,255,0) 38%, rgba(255,255,255,.10) 50%, rgba(255,255,255,0) 62%, rgba(255,255,255,.07) 75%, rgba(255,255,255,0) 88%, rgba(255,255,255,.10)),
-    #141414; }
-@keyframes spin{ to{ transform:rotate(360deg); } }
-.tracklist .n{ display:flex; align-items:center; gap:10px; }
-.eqb{ display:inline-flex; align-items:flex-end; gap:2px; height:12px; }
-.eqb b{ width:2px; height:3px; background:var(--on-night-2); border-radius:1px; animation:eqb 1.1s ease-in-out infinite; }
-.eqb b:nth-child(2){ animation-delay:-.35s; } .eqb b:nth-child(3){ animation-delay:-.7s; }
-.tracklist li:nth-child(2) .eqb b{ animation-duration:1.4s; } .tracklist li:nth-child(3) .eqb b{ animation-duration:.9s; }
-.tracklist a:hover .eqb b{ background:var(--on-night); }
-@keyframes eqb{ 0%,100%{ height:3px; } 50%{ height:12px; } }
-
-/* B. 제품 챕터: 가로등 불빛이 앞유리를 지나가듯, 빛줄기가 배경을 천천히 가로지름 */
-.chapter{ isolation:isolate; }
-.chapter::before{ content:""; position:absolute; top:-20%; bottom:-20%; left:-40%; width:42%; z-index:-1; pointer-events:none;
-  background:linear-gradient(100deg, rgba(17,17,17,0) 0%, rgba(17,17,17,.045) 30%, rgba(17,17,17,.075) 48%, rgba(255,255,255,.55) 53%, rgba(255,255,255,.75) 56%, rgba(255,255,255,0) 72%);
-  filter:blur(6px); transform:skewX(-14deg); animation:passLight 9s cubic-bezier(.45,0,.3,1) infinite; }
-.chapter.c2::before{ animation-delay:-3s; } .chapter.c3::before{ animation-delay:-6s; }
-.chapter::after{ content:""; position:absolute; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(60% 70% at 26% 55%, rgba(17,17,17,.045), transparent 70%); }
-@keyframes passLight{ 0%{ left:-40%; } 55%{ left:110%; } 100%{ left:110%; } }
-
-/* C. 특징 띠: 도로 차선이 흘러가듯 */
-.details-band{ position:relative; overflow:hidden; }
-.details-band::after{ content:""; position:absolute; left:0; right:0; bottom:18px; height:2px; pointer-events:none;
-  background:repeating-linear-gradient(90deg, rgba(243,241,236,.28) 0 44px, transparent 44px 96px); background-size:96px 2px; animation:lane 1.6s linear infinite; }
-@keyframes lane{ to{ background-position:-96px 0; } }
-
-/* D. 컬렉션: 샤쉐 3개가 각자 다른 박자로 흔들림 */
-.trio img{ animation:sway 6s ease-in-out infinite alternate; }
-.trio a:nth-child(2) img{ animation-duration:7.2s; animation-delay:-2s; }
-.trio a:nth-child(3) img{ animation-duration:6.6s; animation-delay:-4s; }
-.trio a:hover img{ animation-play-state:paused; }
-
-/* E. 기부: 사진이 아주 천천히 다가옴 */
-.giving-photo{ animation:kenburns 22s ease-in-out infinite alternate; transform-origin:70% 40%; }
-@keyframes kenburns{ from{ transform:scale(1); } to{ transform:scale(1.08); } }
-/* 등장 */
-.js .rv{ opacity:0; transform:translateY(24px); transition:opacity 1.1s cubic-bezier(.2,.8,.2,1), transform 1.1s cubic-bezier(.2,.8,.2,1); }
-.js .rv.in{ opacity:1; transform:none; }
-
-/* ---------- MOBILE ---------- */
+/* 태블릿·모바일 */
 @media (max-width:900px){
-  .nav{ grid-template-columns:auto 1fr; }
-  .nav-left{ display:none; }
-  .brand{ font-size:15px; }
-  .nav-right{ gap:18px; font-size:12px; }
-  .hero-topline .lbl{ font-size:9.5px; }
-  .hero-topline .lbl:last-child{ display:none; }
-  .t-left{ top:32%; }
-  .t-right{ top:50%; }
-  .hero-caption{ bottom:176px; }
-  .hero-caption span, .hero-scroll{ display:none; }
-  .hero-bottom{ flex-direction:column; align-items:flex-start; gap:14px; }
-  .selectors{ gap:16px; font-size:12px; flex-wrap:wrap; }
-  .idea{ bottom:calc(env(safe-area-inset-bottom,0px) + 90px); }
-  .idea h2, .idea-side{ grid-column:1 / -1; }
-  .idea h2{ font-size:clamp(30px,8.6vw,42px); }
-  .idea-side{ margin-top:26px; }
-  .idea-side p:first-child{ display:none; }
-
-  .tracklist-head h2, .tracklist-head p, .plate, .track-copy, .track.flip .plate, .track.flip .track-copy, .faq-grid > .h2, .faq-list, .footer-top h2, .footer-links{ grid-column:1 / -1; grid-row:auto; }
-  .tracklist-head p, .faq-list, .footer-links{ margin-top:28px; }
-  .tracklist a{ grid-template-columns:40px 1fr auto; row-gap:8px; padding:18px 0; }
-  .tracklist .m{ grid-column:2; grid-row:2; }
-  .tracklist .k, .tracklist .go{ display:none; }
-  .tracklist .p{ grid-column:3; grid-row:1; }
-  .chapter-bar{ grid-template-columns:1fr auto; }
-  .chapter-bar .lbl:nth-child(2){ display:none; }
-  .track{ padding-block:24px 72px; }
-  .plate{ width:100%; max-width:420px; justify-self:center; }
-  .plate img{ width:min(45vw,198px); }
-  .track-copy{ margin-top:8px; }
-  .details-grid{ grid-template-columns:1fr 1fr; row-gap:28px; }
-  .detail:nth-child(3){ border-left:0; padding-left:0; }
-  .detail{ grid-template-columns:1fr; padding-inline:16px; }
-  .detail .num{ grid-row:auto; font-size:30px; margin-bottom:6px; }
-  .trio{ gap:8px; }
-  .trio strong{ font-size:15px; }
-  .trio span.kr{ display:none; }
-  .collection-bar{ border-radius:22px; padding:22px; }
-  .collection-bar .btn{ width:100%; }
-  .giving-photo{ position:relative; width:100%; aspect-ratio:5 / 4; background-position:center 28%; }
-  .giving-photo::after{ background:linear-gradient(180deg, rgba(243,241,236,0) 55%, var(--cream) 100%); }
-  .giving-inner{ padding-block:24px 96px; text-align:center; }
-  .giving-body{ max-width:100%; justify-items:center; }
-  .giving-note{ justify-self:center; }
-  .faq-a{ padding-right:0; }
-  .section-top .lbl{ font-size:10px; white-space:nowrap; }
-
-  /* ===== 모바일 최적화 (데스크탑 영향 없음) ===== */
-  .m-br{ display:inline; }
-  /* 히어로: 룸미러 샤쉐 제거, 스크롤 길이 단축, 글자 축소 */
-  .hang{ display:none; }
-  .big-vinyl{ width:120vw; right:-62vw; top:34%; opacity:.6; }
-  .hero-img{ -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
-  .hero{ height:360vh; }
-  #idea{ top:280vh !important; }
-  .hero h1{ font-size:clamp(46px,13.5vw,60px); }
-  .t-left{ top:30%; }
-  .t-right{ top:46%; }
-  .hero-caption p{ font-size:16px; }
-  .selectors{ gap:14px; font-size:11.5px; }
-  .idea h2{ font-size:clamp(26px,7.4vw,32px); line-height:1.25; }
-  .idea-top{ margin-bottom:22px; }
-  .idea-top .kr{ display:none; }
-  .idea-side p{ font-size:13.5px; }
-
-  /* 공통 글자·여백 */
-  .section{ padding-block:72px; }
-  .after-top{ margin-top:32px; }
-  .h2{ font-size:clamp(30px,8.4vw,36px); }
-  .body{ font-size:14px; line-height:1.8; }
-  .lead{ font-size:16.5px; }
-  .btn{ height:46px; padding:0 16px; font-size:13px; gap:14px; }
-  .dock-shop{ height:42px; padding:0 18px; font-size:12px; }
-  .dock-sound{ width:42px; height:42px; }
-
-  /* 트랙리스트 */
-  .tracklist-sec{ padding-block:72px 56px; }
-  .tracklist{ margin-top:32px; }
-  .tracklist .t{ font-size:19px; }
-  .tracklist .m{ font-size:10px; }
-  .tracklist .p{ font-size:12.5px; }
-
-  /* 트랙 챕터 */
-  .chapter-bar{ padding-block:14px; }
-  .chapter-bar .lbl{ font-size:10px; }
-  .track{ padding-block:20px 60px; }
-  .plate{ max-width:300px; }
-  .plate img{ width:min(37.8vw,153px); }  /* 모바일 제품 이미지 10% 축소 */
-  .track-copy{ gap:14px; }
-  .track-copy > .lbl{ display:none; }
-  .track-copy h3{ font-size:30px; }
-  .track-copy .en{ display:none; }
-  .track-copy .lead{ margin-top:0; }
-  .tags span{ padding:6px 10px; font-size:11.5px; }
-  .music{ font-size:13px; }
-  .music b{ width:26px; height:26px; }
-  .notes dl{ padding:14px 16px; }
-  .notes dl div{ grid-template-columns:56px 1fr; }
-  .notes dd{ font-size:12.5px; }
-  .buy{ padding-top:18px; }
-  .price{ font-size:21px; }
-  .buy-actions{ width:100%; }
-  .buy-actions .btn{ flex:1; }
-
-  /* 특징 띠 */
-  .details-band{ padding-block:36px; }
-  .detail{ padding-inline:14px; }
-  .detail .num{ font-size:24px; }
-  .detail p{ font-size:13.5px; }
-
-  /* 컬렉션 */
-  .collection-head .h2{ font-size:clamp(30px,8.4vw,36px); }
-  .trio{ margin-top:36px; }
-  .trio img{ width:70.2%; }  /* 모바일 3종 이미지 10% 축소 */
-  .trio strong{ font-size:13.5px; letter-spacing:-.04em; }
-  .trio .lbl{ font-size:9.5px; }
-  .collection-bar{ margin-top:36px; }
-  .collection-bar p{ font-size:15px; }
-  .collection-bar p span{ display:block; margin:6px 0 0; }
-
-  /* 기부 */
-  .giving-inner{ padding-block:20px 72px; }
+  .nav{ height:56px; padding:0 20px; }
+  .nav nav{ display:none; }
+  .nav .brand{ font-size:16px; }
+  .nav .nav-right{ gap:16px; font-size:12px; }
+  .hero{ height:auto; display:flex; flex-direction:column; }
+  .hero-photo{ position:static; width:100%; height:560px; object-position:42% 50%; }
+  .hero-fade{ display:none; }
+  .hero-copy{ position:static; width:auto; padding:32px 20px 56px; gap:16px; background:var(--cream); }
+  .hero h1{ font-size:64px; }
+  .hero .lead{ font-size:17px; margin-top:8px; }
+  .hero .sub{ font-size:14px; }
+  .btns .btn{ flex:1; padding:0 16px; gap:10px; height:48px; }
+  .split, .gift-grid{ grid-template-columns:1fr; gap:32px; }
+  .track.rev .ph{ order:0; }
+  .idea{ padding:56px 20px; }
+  .idea h2{ font-size:32px; }
+  .idea .txt{ font-size:14px; padding-top:0; }
+  .idea .txt br{ display:none; }
+  .tracks{ padding:0 20px; }
+  .track{ padding:32px 0 48px; }
+  .t-copy{ gap:14px; }
+  .t-copy h3{ font-size:40px; }
+  .t-copy .notes{ font-size:14px; }
+  .t-copy .lead{ font-size:17px; margin-top:0; }
+  .t-copy .body{ font-size:14px; line-height:1.75; }
+  .t-meta{ font-size:13px; }
+  .details{ padding:56px 20px; }
+  .grid4{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+  .gift{ padding:56px 20px; }
+  .gift .wrap{ gap:32px; }
+  .gift h2{ font-size:34px; line-height:1.05; }
+  .gift .body{ font-size:14px; line-height:1.75; }
+  .gift .body br{ display:none; }
+  .gift-photo{ order:-1; }
+  .gift-points{ grid-template-columns:1fr; gap:0; }
+  .gift-points li{ padding:16px 0; }
+  .gift-note{ margin-top:-8px; }
+  .giving-photo{ position:relative; width:100%; aspect-ratio:5 / 4; }
+  .giving-photo img{ object-position:center 28%; }
+  .giving-photo::after{ background:linear-gradient(180deg, rgba(243,240,234,0) 55%, var(--cream) 100%); }
+  .giving-inner{ padding:24px 20px 80px; text-align:center; }
+  .giving-body{ max-width:100%; align-items:center; }
   .giving-lead{ font-size:14px; }
   .giving-head{ font-size:22px; margin-top:20px; }
   .giving-sub{ font-size:14px; }
-
-  /* FAQ */
-  .faq-grid > .h2{ font-size:28px; }
-  .faq-item summary{ grid-template-columns:30px 1fr 18px; font-size:15px; padding:18px 0; }
-  .faq-a{ padding:0 0 20px 42px; }
-  .faq-a p{ font-size:13.5px; }
-
-  /* 푸터 */
-  footer{ padding-block:72px calc(env(safe-area-inset-bottom,0px) + 88px); }
-  .footer-top h2{ font-size:clamp(40px,11.5vw,48px); }
-  .legal{ margin-top:48px; }
-  .legal p{ font-size:11.5px; }
+  .giving-note{ align-self:center; }
+  .faq{ padding:72px 20px; }
+  .faq .wrap{ grid-template-columns:1fr; gap:24px; }
+  .faq h2{ font-size:30px; }
+  .faq-item summary{ font-size:15px; }
+  .faq-a{ padding-left:0; font-size:14px; }
+  footer{ padding:56px 20px 32px; }
+  footer .wrap{ gap:40px; }
+  .f-mark{ font-size:56px; }
+  .f-links{ min-width:0; width:100%; }
+  .dock-shop{ height:42px; padding:0 18px; font-size:12px; }
+  .dock-sound{ width:42px; height:42px; }
 }
-@media (prefers-reduced-motion:reduce){
-  *{ animation:none !important; transition:none !important; }
-  .js .rv{ opacity:1; transform:none; }
-  .js .lines .ln > span, .js .wordmark .ch{ opacity:1 !important; transform:none !important; }
-  .idea > *{ opacity:1; }
-  html{ scroll-behavior:auto; }
-}
-
-/* 03 GIFT — 기업·단체 선물 (풀 컬렉션 자리 대체) */
-.gift{ background:var(--stone); }
-.gift-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(32px,5vw,80px); align-items:center; max-width:1180px; margin-left:auto; margin-right:auto; }
-.gift-photo{ margin:0; border-radius:18px; overflow:hidden; aspect-ratio:4/3; background:var(--cream); }
-.gift-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
-.gift-body .h2{ font-size:clamp(36px,4.2vw,64px); }
-.gift-body .body{ margin-top:20px; max-width:34em; }
-.gift-points{ list-style:none; margin:28px 0 0; padding:0; border-top:1px solid rgba(20,20,20,.14); }
-.gift-points li{ display:grid; grid-template-columns:150px 1fr; gap:16px; padding:15px 0; border-bottom:1px solid rgba(20,20,20,.14); font:500 14px/1.6 var(--kr); letter-spacing:-.02em; }
-.gift-points b{ font-weight:650; }
-.gift-points span{ color:var(--ink-2,#555); }
-.gift-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:28px; }
-.gift-actions .btn{ border-radius:999px; }
-.gift-note{ margin:16px 0 0; font:500 13px/1.6 var(--kr); color:var(--mute); }
-.gift-note a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
-@media (max-width:900px){
-  .gift-grid{ grid-template-columns:1fr; }
-  .gift-points li{ grid-template-columns:1fr; gap:2px; }
-  .gift-actions .btn{ flex:1; justify-content:center; gap:10px; }
-  .d-br{ display:none; }
-}
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } .dock{ transition:none; } }
 </style>
 </head>
 <body>
 <header class="nav" id="nav">
-  <nav class="nav-left" aria-label="주 메뉴">
-    <a href="#idea">The idea</a><a href="#tracks">The tracks</a><a href="#gift">Gift</a><a href="#faq">FAQ</a><a href="/music/">Music</a>
-  </nav>
+  <nav aria-label="주 메뉴"><a href="#tracks">Tracks</a><a href="#gift">Gift</a><a href="#faq">FAQ</a><a href="/music/">Music</a></nav>
   <a class="brand" href="#top">urban scent track</a>
   <div class="nav-right">
     <a href="https://www.instagram.com/urbanscenttrack" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://pf.kakao.com/_dAbxaX/chat" target="_blank" rel="noopener">고객센터</a>
+    <a href="https://linki.kr/7d17c93" target="_blank" rel="noopener">Shop ↗</a>
   </div>
 </header>
 
@@ -629,202 +346,142 @@ footer .section-top .lbl:last-child{ color:var(--on-night-2); }
 </div>
 
 <main>
-  <!-- HERO → THE IDEA -->
-  <section class="hero" id="top">
-    <span class="anchor" id="idea" style="top:365vh"></span>
-    <div class="stage">
-      <img class="hero-img" id="city" src="assets/hero-city.webp" width="1672" height="941" alt="">
-      <div class="photo-layer" id="photoLayer">
-        <img class="hero-img" id="photo" src="assets/hero-windshield.webp" width="1672" height="941" alt="운전석에서 바라본 해 질 녘 서울 도심 도로와 남산타워">
-        <div class="hang" id="hang" aria-hidden="true">
-          <img class="on" src="assets/hang-03.webp" width="1024" height="1880" alt="">
-        </div>
-        <img class="hero-img" src="assets/hero-mirror.webp" width="1672" height="941" alt="" aria-hidden="true">
+  <section class="hero" id="top" aria-label="첫 화면">
+    <img class="hero-photo" src="assets/hero-xmas.webp" alt="크리스마스 트리에 걸린 urban scent track 샤쉐 3종과 빨간 리본" width="2200" height="1467" fetchpriority="high">
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="lbl mute">Fragrance × Music</div>
+      <h1>Scent in.<br><span class="soft">Sound on.</span></h1>
+      <p class="lead">공간에 향을. 순간에 음악을.</p>
+      <p class="sub">향과 음악이 함께하는 나만의 작은 장면.</p>
+      <div class="btns">
+        <a class="btn solid" href="#tracks">트랙 둘러보기 <span aria-hidden="true">↓</span></a>
+        <a class="btn line" href="/music/">오늘의 음악 <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="shade-city" id="shade"></div>
-      <div class="shade-top fade"></div>
-      <div class="hero-topline fade"><span class="lbl">Scents for your everyday scenes</span><span class="lbl">Fragrance × Music</span></div>
-      <h1><span class="t-left" id="tl">Scent<br><span class="soft">in.</span></span><span class="t-right" id="tr">Sound<br><span class="soft">on.</span></span></h1>
-      <div class="hero-caption fade"><p>공간에 향을.<br>순간에 음악을.</p><span>향과 음악이 함께하는<br>나만의 작은 장면.</span></div>
-      <a class="hero-scroll fade" href="#idea"><span class="lbl">Scroll to find your mood</span><i aria-hidden="true"></i></a>
-      <div class="hero-bottom fade">
-        <span class="lbl">The everyday collection / 3 tracks</span>
-        <div class="selectors" aria-label="트랙 바로가기">
-          <a href="#track01"><span>01</span>City Citrus</a>
-          <a href="#track02"><span>02</span>Clean Cotton</a>
-          <a href="#track03"><span>03</span>Concrete Forest</a>
-        </div>
-      </div>
+    </div>
+  </section>
 
-      <div class="idea" id="idea-panel">
-        <div class="idea-top"><span class="lbl">Our way of feeling</span><span class="kr">향을 고르고, 음악을 켜세요.</span></div>
-        <h2>좋은 향이 좋은 음악을<br><span>만났을 때.</span></h2>
-        <div class="idea-side">
+  <section class="idea" id="idea">
+    <div class="wrap">
+      <div class="lbl mute">Our way of feeling</div>
+      <div class="split" style="align-items:start">
+        <h2>좋은 향이 좋은 음악을<br><span class="soft">만났을 때.</span></h2>
+        <div class="txt">
           <p>매일 지나치는 길도, 익숙한 나의 공간도.<br>향과 음악이 더해지면 새로운 장면이 됩니다.</p>
-          <p class="m">제품의 QR을 스캔해보세요. 각 향에 어울리는<br>오늘의 음악이 당신의 일상으로 이어집니다.</p>
-          <a href="#tracks"><span>당신의 트랙을 찾아보세요</span><span>↓</span></a>
+          <p>제품의 QR을 스캔하면 각 향에 어울리는<br>오늘의 음악이 이어집니다.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 01 TRACKS : 트랙리스트 -->
-  <section class="dark-band tracklist-sec" id="tracks" data-tone="dark">
-    <div class="big-vinyl" aria-hidden="true"><i></i></div>
+  <section class="tracks" id="tracks">
     <div class="wrap">
-      <div class="section-top"><span class="lbl">01 — The tracks</span><span class="lbl">Side A / 3 tracks</span></div>
-      <div class="tracklist-head grid12 after-top">
-        <h2 class="h2 rv">Three scents.<br><span class="soft">Three sounds.</span></h2>
-        <p class="body rv">향마다 어울리는 음악이 있습니다.<br>오늘의 기분에 맞는 트랙을 골라보세요.</p>
-      </div>
-      <ol class="tracklist rv">
-        <li><a href="#track01"><span class="n">01<span class="eqb" aria-hidden="true"><b></b><b></b><b></b></span></span><span class="t">City Citrus</span><span class="m">Bright &amp; rhythmic</span><span class="k">레몬 · 샌달우드 · 파출리</span><span class="p">₩16,900</span><span class="go">↓</span></a></li>
-        <li><a href="#track02"><span class="n">02<span class="eqb" aria-hidden="true"><b></b><b></b><b></b></span></span><span class="t">Clean Cotton</span><span class="m">Soft &amp; slow</span><span class="k">민트 · 코튼 · 화이트 머스크</span><span class="p">₩16,900</span><span class="go">↓</span></a></li>
-        <li><a href="#track03"><span class="n">03<span class="eqb" aria-hidden="true"><b></b><b></b><b></b></span></span><span class="t">Concrete Forest</span><span class="m">Deep &amp; groovy</span><span class="k">그린 뱀부 · 오크 · 모스</span><span class="p">₩16,900</span><span class="go">↓</span></a></li>
-      </ol>
-    </div>
-  </section>
+      <div class="sec-top lbl"><span>01 — The tracks</span><span class="mute">Side A / 3 tracks</span></div>
 
-  <section class="chapter c1" id="track01" data-tone="light">
-    <div class="wrap">
-      <div class="chapter-bar"><span class="lbl">Track 01 / 03</span><span class="lbl">City Citrus</span><span class="lbl">Bright &amp; rhythmic</span></div>
-        <article class="track grid12">
-      <div class="plate rv"><img src="assets/sachet-01.webp" alt="City Citrus 차량용 종이 샤쉐" loading="lazy" width="856" height="1342"></div>
-      <div class="track-copy rv">
-        <span class="lbl">Track 01 — Bright &amp; rhythmic</span>
-        <h3>City Citrus</h3>
-        <p class="en">Fresh citrus layered over calm woods.</p>
-        <p class="lead">도시의 아침을 깨우는 향.</p>
-        <p class="body">레몬과 버베나의 산뜻함 뒤로 샌달우드와 베티버의 차분한 우디 향이 이어집니다. 상큼하지만 가볍기만 하지 않은 향을 좋아하는 분께 잘 맞습니다.</p>
-        <p class="tags"><span>#상큼한향</span><span>#시트러스향</span><span>#우디향</span></p>
-        <p class="music"><b>▶</b><span>어울리는 음악 — <a href="/music/?scent=01">상큼하고 밝은 노래</a></span></p>
-        <details class="notes"><summary>Scent notes <i>+</i></summary>
-          <dl><div><dt>Top</dt><dd>Lemon · Verbena · Basil</dd></div><div><dt>Heart</dt><dd>Black Pepper · Sandalwood · Jasmine</dd></div><div><dt>Base</dt><dd>Patchouli · Clove · Vetiver</dd></div></dl>
-        </details>
-        <div class="buy">
-          <span class="price">₩16,900<small>2 piece set · paper sachet</small></span>
-          <div class="buy-actions">
-            <a class="btn solid" href="https://linki.kr/bcf1901" target="_blank" rel="noopener">구매하기 <span>↗</span></a>
-            <a class="btn line" href="/music/?scent=01">오늘의 음악 <span>↗</span></a>
+      <article class="track split" id="track01">
+        <div class="ph"><img src="assets/track-citrus.webp" alt="원목 테이블 위 잡지와 우드 박스 옆에 세워진 01 city citrus 샤쉐" loading="lazy" width="1400" height="2099"></div>
+        <div class="t-copy">
+          <div class="lbl mute">Track 01 — Bright &amp; rhythmic</div>
+          <h3>City Citrus</h3>
+          <p class="notes" style="color:var(--c1)">Lemon / Sandalwood / Patchouli</p>
+          <p class="lead">도시의 아침을 깨우는 향.</p>
+          <p class="body">레몬과 버베나의 산뜻함 뒤로 샌달우드와 베티버의 차분한 우디 향이 이어집니다. 상큼하지만 가볍기만 하지 않은 향을 좋아하는 분께 잘 맞습니다.</p>
+          <div class="t-meta"><span class="m">어울리는 음악 — <a href="/music/?scent=01">상큼하고 밝은 노래</a></span><span class="p">₩16,900 <small>· 2개입</small></span></div>
+          <div class="btns">
+            <a class="btn solid" href="https://linki.kr/bcf1901" target="_blank" rel="noopener">구매하기 <span aria-hidden="true">↗</span></a>
+            <a class="btn line" href="/music/?scent=01">오늘의 음악 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-      </div>
-    </article>
-    </div>
-  </section>
+      </article>
 
-  <section class="chapter c2" id="track02" data-tone="light">
-    <div class="wrap">
-      <div class="chapter-bar"><span class="lbl">Track 02 / 03</span><span class="lbl">Clean Cotton</span><span class="lbl">Soft &amp; slow</span></div>
-        <article class="track grid12">
-      <div class="plate rv"><img src="assets/sachet-02.webp" alt="Clean Cotton 차량용 종이 샤쉐" loading="lazy" width="856" height="1342"></div>
-      <div class="track-copy rv">
-        <span class="lbl">Track 02 — Soft &amp; slow</span>
-        <h3>Clean Cotton</h3>
-        <p class="en">Clean cotton with soft white musk.</p>
-        <p class="lead">가장 편안한 순간의 공기.</p>
-        <p class="body">유칼립투스와 민트의 깨끗한 첫인상 뒤로 코튼과 화이트 머스크의 부드러운 향이 이어집니다. 갓 세탁한 섬유처럼 포근하고 깨끗한 향을 좋아하는 분께 잘 맞습니다.</p>
-        <p class="tags"><span>#깨끗한향</span><span>#포근한향</span><span>#비누향</span></p>
-        <p class="music"><b>▶</b><span>어울리는 음악 — <a href="/music/?scent=02">나른하고 편안한 노래</a></span></p>
-        <details class="notes"><summary>Scent notes <i>+</i></summary>
-          <dl><div><dt>Top</dt><dd>Eucalyptus · Mint · Cotton</dd></div><div><dt>Heart</dt><dd>Aldehyde · Muguet · Peony</dd></div><div><dt>Base</dt><dd>Cotton Accord · White Musk · Iris</dd></div></dl>
-        </details>
-        <div class="buy">
-          <span class="price">₩16,900<small>2 piece set · paper sachet</small></span>
-          <div class="buy-actions">
-            <a class="btn solid" href="https://linki.kr/b70c56b" target="_blank" rel="noopener">구매하기 <span>↗</span></a>
-            <a class="btn line" href="/music/?scent=02">오늘의 음악 <span>↗</span></a>
+      <article class="track split rev" id="track02">
+        <div class="ph"><img src="assets/track-cotton.webp" alt="부클레 소파 쿠션 사이에 놓인 02 clean cotton 샤쉐" loading="lazy" width="1400" height="2099" style="object-position:50% 70%"></div>
+        <div class="t-copy">
+          <div class="lbl mute">Track 02 — Soft &amp; slow</div>
+          <h3>Clean Cotton</h3>
+          <p class="notes" style="color:var(--c2)">Mint / Cotton / White Musk</p>
+          <p class="lead">가장 편안한 순간의 공기.</p>
+          <p class="body">유칼립투스와 민트의 깨끗한 첫인상 뒤로 코튼과 화이트 머스크의 부드러운 향이 이어집니다. 갓 세탁한 섬유처럼 포근하고 깨끗한 향을 좋아하는 분께 잘 맞습니다.</p>
+          <div class="t-meta"><span class="m">어울리는 음악 — <a href="/music/?scent=02">나른하고 편안한 노래</a></span><span class="p">₩16,900 <small>· 2개입</small></span></div>
+          <div class="btns">
+            <a class="btn solid" href="https://linki.kr/b70c56b" target="_blank" rel="noopener">구매하기 <span aria-hidden="true">↗</span></a>
+            <a class="btn line" href="/music/?scent=02">오늘의 음악 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-      </div>
-    </article>
-    </div>
-  </section>
+      </article>
 
-  <section class="chapter c3" id="track03" data-tone="light">
-    <div class="wrap">
-      <div class="chapter-bar"><span class="lbl">Track 03 / 03</span><span class="lbl">Concrete Forest</span><span class="lbl">Deep &amp; groovy</span></div>
-        <article class="track grid12">
-      <div class="plate rv"><img src="assets/sachet-03.webp" alt="Concrete Forest 차량용 종이 샤쉐" loading="lazy" width="856" height="1342"></div>
-      <div class="track-copy rv">
-        <span class="lbl">Track 03 — Deep &amp; groovy</span>
-        <h3>Concrete Forest</h3>
-        <p class="en">Where the city meets the forest.</p>
-        <p class="lead">도시의 리듬, 숲의 여유.</p>
-        <p class="body">비터 오렌지와 그린 노트의 쌉쌀한 첫인상 뒤로 오크와 모스의 깊은 우디 향이 이어집니다. 풀잎과 나무가 함께 느껴지는 차분한 향을 좋아하는 분께 잘 맞습니다.</p>
-        <p class="tags"><span>#호텔향</span><span>#우디향</span><span>#숲향</span></p>
-        <p class="music"><b>▶</b><span>어울리는 음악 — <a href="/music/?scent=03">창문 열고 달리고 싶은 드라이브 노래</a></span></p>
-        <details class="notes"><summary>Scent notes <i>+</i></summary>
-          <dl><div><dt>Top</dt><dd>Bitter Orange · Geranium · Violet Leaf</dd></div><div><dt>Heart</dt><dd>Green Bamboo · Oak · Mate</dd></div><div><dt>Base</dt><dd>Benzoin · Mimosa · Moss</dd></div></dl>
-        </details>
-        <div class="buy">
-          <span class="price">₩16,900<small>2 piece set · paper sachet</small></span>
-          <div class="buy-actions">
-            <a class="btn solid" href="https://linki.kr/90c0a88" target="_blank" rel="noopener">구매하기 <span>↗</span></a>
-            <a class="btn line" href="/music/?scent=03">오늘의 음악 <span>↗</span></a>
+      <article class="track split" id="track03">
+        <div class="ph"><img src="assets/track-forest.webp" alt="원목 선반 위 은색 볼에 놓인 03 concrete forest 샤쉐" loading="lazy" width="1400" height="2099" style="object-position:50% 70%"></div>
+        <div class="t-copy">
+          <div class="lbl mute">Track 03 — Deep &amp; groovy</div>
+          <h3>Concrete Forest</h3>
+          <p class="notes" style="color:var(--c3)">Green Bamboo / Oak / Moss</p>
+          <p class="lead">도시의 리듬, 숲의 여유.</p>
+          <p class="body">비터 오렌지와 그린 노트의 쌉쌀한 첫인상 뒤로 오크와 모스의 깊은 우디 향이 이어집니다. 풀잎과 나무가 함께 느껴지는 차분한 향을 좋아하는 분께 잘 맞습니다.</p>
+          <div class="t-meta"><span class="m">어울리는 음악 — <a href="/music/?scent=03">창문 열고 달리고 싶은 드라이브 노래</a></span><span class="p">₩16,900 <small>· 2개입</small></span></div>
+          <div class="btns">
+            <a class="btn solid" href="https://linki.kr/90c0a88" target="_blank" rel="noopener">구매하기 <span aria-hidden="true">↗</span></a>
+            <a class="btn line" href="/music/?scent=03">오늘의 음악 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
     </div>
   </section>
 
-  <!-- 02 DETAILS -->
-  <section class="dark-band details-band" data-tone="dark" aria-label="제품 특징">
-    <div class="wrap">
-      <div class="details-grid">
-        <div class="detail rv"><span class="num">01</span><span class="lbl">Premium fragrance</span><p>프리미엄 향료 사용</p></div>
-        <div class="detail rv"><span class="num">02</span><span class="lbl">Paper sachet</span><p>종이 샤쉐로 안전하고 깔끔하게</p></div>
-        <div class="detail rv"><span class="num">03</span><span class="lbl">For car &amp; space</span><p>차량, 옷장, 작은 공간 어디든</p></div>
-        <div class="detail rv"><span class="num">04</span><span class="lbl">Today's music</span><p>향과 어울리는 오늘의 음악 추천</p></div>
-      </div>
+  <section class="details" aria-label="제품 특징">
+    <div class="wrap grid4">
+      <div class="detail"><span class="n">01</span><span class="lbl">Premium fragrance</span><p>프리미엄 향료 사용</p></div>
+      <div class="detail"><span class="n">02</span><span class="lbl">Paper sachet</span><p>종이 샤쉐로 안전하고 깔끔하게</p></div>
+      <div class="detail"><span class="n">03</span><span class="lbl">For car &amp; space</span><p>차량, 옷장, 작은 공간 어디든</p></div>
+      <div class="detail"><span class="n">04</span><span class="lbl">Today's music</span><p>향과 어울리는 오늘의 음악 추천</p></div>
     </div>
   </section>
 
-  <!-- 03 GIFT (기업·단체 선물) -->
-  <section class="section gift" id="gift" data-tone="light">
+  <section class="gift" id="gift" aria-label="기업·단체 선물">
     <div class="wrap">
-      <div class="section-top"><span class="lbl">02 — Gift</span><span class="lbl">For teams &amp; partners</span></div>
-      <div class="gift-grid after-top">
-        <figure class="gift-photo rv"><img src="assets/gift-bags.webp" loading="lazy" alt="urban scent track 로고 쇼핑백에 하나씩 담긴 선물 세트" width="1600" height="1128"></figure>
-        <div class="gift-body rv">
-          <h2 class="h2">Gift a track.<br><span class="soft">One for everyone.</span></h2>
-          <p class="body">임직원·기관·단체 선물로 urban scent track을 준비해 드려요.<br class="d-br"> 사진처럼 쇼핑백에 하나씩 포장해, 받는 분께 바로 나눠 드릴 수 있어요.</p>
-          <ul class="gift-points">
-            <li><b>1인 1개 개별 포장</b><span>브랜드 쇼핑백에 하나씩 담아 보내드려요.</span></li>
-            <li><b>직원·기관·행사 선물</b><span>임직원 선물, 기관·단체 기념품, 행사 답례품으로 좋아요.</span></li>
-            <li><b>수량·일정 맞춤</b><span>필요한 수량과 날짜를 알려주시면 맞춰서 안내드려요.</span></li>
-          </ul>
-          <div class="gift-actions">
-            <a class="btn solid" href="https://pf.kakao.com/_dAbxaX/chat" target="_blank" rel="noopener">기업 선물 문의하기 <span>↗</span></a>
-            <a class="btn line" href="mailto:urbanscenttrack@gmail.com?subject=%5B%EA%B8%B0%EC%97%85%20%EC%84%A0%EB%AC%BC%20%EB%AC%B8%EC%9D%98%5D">메일로 문의 <span>↗</span></a>
+      <div class="sec-top lbl"><span>02 — Gift</span><span class="mute">For teams &amp; partners</span></div>
+      <div class="gift-grid">
+        <div class="gift-copy">
+          <h2>Gift a track.<br><span class="soft">One for everyone.</span></h2>
+          <p class="body">임직원·기관·단체 선물로 urban scent track을 준비해 드려요.<br>사진처럼 쇼핑백에 하나씩 포장해, 받는 분께 바로 나눠 드릴 수 있어요.</p>
+          <div class="btns">
+            <a class="btn solid" href="https://pf.kakao.com/_dAbxaX/chat" target="_blank" rel="noopener">기업 선물 문의하기 <span aria-hidden="true">↗</span></a>
+            <a class="btn line" href="mailto:urbanscenttrack@gmail.com?subject=%5B%EA%B8%B0%EC%97%85%20%EC%84%A0%EB%AC%BC%20%EB%AC%B8%EC%9D%98%5D">메일로 문의 <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="gift-note">개인 구매는 <a href="https://linki.kr/7d17c93" target="_blank" rel="noopener">스토어 바로가기 ↗</a></p>
+        </div>
+        <div class="gift-photo"><img src="assets/gift-bags-wide.webp" alt="urban scent track 로고가 찍힌 쇼핑백에 하나씩 담긴 선물" loading="lazy" width="1400" height="700"></div>
+      </div>
+      <ul class="gift-points">
+        <li><span class="n">01</span><b>1인 1개 개별 포장</b><span>브랜드 쇼핑백에 하나씩 담아 보내드려요.</span></li>
+        <li><span class="n">02</span><b>직원·기관·행사 선물</b><span>임직원 선물, 기관·단체 기념품, 행사 답례품으로 좋아요.</span></li>
+        <li><span class="n">03</span><b>수량·일정 맞춤</b><span>필요한 수량과 날짜를 알려주시면 맞춰서 안내드려요.</span></li>
+      </ul>
+      <p class="gift-note">개인 구매는 <a href="https://linki.kr/7d17c93" target="_blank" rel="noopener">스토어 바로가기 ↗</a></p>
+    </div>
+  </section>
+
+  <section class="giving" aria-label="기부">
+    <div class="giving-photo"><img src="assets/giving-kids.webp" alt="환하게 웃고 있는 두 아이" loading="lazy"></div>
+    <div class="giving-inner">
+      <div class="wrap">
+        <div class="giving-body">
+          <span class="lbl mute">03 — Giving back</span>
+          <p class="giving-lead">판매 순이익의 <b>10%</b>는 저소득층 아이들의<br>교육과 주거환경 개선을 위해 기부됩니다.</p>
+          <p class="giving-head">모든 아이들의 가능성이<br>더 넓은 미래로 이어질 수 있도록,</p>
+          <p class="giving-sub">어반그리드와 urban scent track, 그리고 고객이 함께합니다.</p>
+          <p class="giving-note">누적 기부 적립금 177,160원 | 10월 28일 기준</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 04 GIVING -->
-  <section class="giving" data-tone="light">
-    <div class="giving-photo" role="img" aria-label="환하게 웃고 있는 두 아이"></div>
-    <div class="wrap giving-inner">
-      <div class="giving-body rv">
-        <span class="lbl">03 — Giving back</span>
-        <p class="giving-lead">판매 순이익의 <b>10%</b>는 저소득층 아이들의<br>교육과 주거환경 개선을 위해 기부됩니다.</p>
-        <p class="giving-head">모든 아이들의 가능성이<br>더 넓은 미래로 이어질 수 있도록,</p>
-        <p class="giving-sub">어반그리드와 urban scent track, 그리고 고객이 함께합니다.</p>
-        <p class="giving-note">누적 기부 적립금 177,160원 | 10월 28일 기준</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 FAQ -->
-  <section class="section faq-sec" id="faq" data-tone="light">
+  <section class="faq" id="faq">
     <div class="wrap">
-      <div class="section-top"><span class="lbl">04 — FAQ</span><span class="lbl">A few things to know</span></div>
-      <div class="faq-grid grid12 after-top">
-        <h2 class="h2 k">자주 묻는 질문</h2>
+      <div>
+        <div class="lbl mute">04 — FAQ</div>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div>
         <div class="faq-list">
           <details class="faq-item"><summary><i>01</i>향은 얼마나 지속되나요?</summary><div class="faq-a">
             <p>옷장·서랍 등 밀폐된 공간에서는 2~3개월, 방·거실 등 열린 공간에서는 2~3주 정도 지속됩니다.<br>차량은 환기가 잦을수록 발향 기간이 짧아질 수 있습니다.</p>
@@ -850,19 +507,18 @@ footer .section-top .lbl:last-child{ color:var(--on-night-2); }
           <details class="faq-item"><summary><i>07</i>다 쓴 샤쉐는 어떻게 버리나요?</summary><div class="faq-a">
             <p>사용이 끝난 샤쉐는 일반쓰레기로, 포장에 사용된 비닐·종이는 개별 표기에 따라 분리배출해주세요.</p>
           </div></details>
-          <p class="cert">안전확인대상생활화학제품 신고 완료 · EB25-12-0234</p>
         </div>
+        <p class="cert">안전확인대상생활화학제품 신고 완료 · EB25-12-0234</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer id="footer" data-tone="dark">
+<footer id="footer">
   <div class="wrap">
-    <div class="section-top"><span class="lbl">urban scent track</span><span class="lbl">Scent in. Sound on.</span></div>
-    <div class="footer-top grid12 after-top">
-      <h2 class="lines">Stay in<br>your mood.</h2>
-      <div class="footer-links">
+    <div class="f-top">
+      <div class="f-mark">Scent in.<br><span>Sound on.</span></div>
+      <div class="f-links">
         <a href="https://pf.kakao.com/_dAbxaX/chat" target="_blank" rel="noopener"><span>고객센터</span><span>↗</span></a>
         <a href="https://www.instagram.com/urbanscenttrack" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
         <a href="mailto:urbanscenttrack@gmail.com"><span>urbanscenttrack@gmail.com</span><span>↗</span></a>
@@ -870,11 +526,9 @@ footer .section-top .lbl:last-child{ color:var(--on-night-2); }
     </div>
     <div class="legal">
       <p>urbangrid(어반그리드) | 대표 허수정 | 사업자등록번호 324-49-00977<br>경기도 수원시 효원로 1 사회혁신공간 팔로우 604호<br>결제 완료 후 2~3영업일 내 출고 · 제주·도서산간 추가 배송비 발생</p>
-      <a href="https://urbanscenttrack.com/privacy/" target="_blank" rel="noopener">개인정보처리방침 ↗</a>
+      <div><a href="https://urbanscenttrack.com/privacy/" target="_blank" rel="noopener">개인정보처리방침 ↗</a><br>© Urban Scent Track</div>
     </div>
   </div>
-  <div class="wordmark" aria-hidden="true"><span>urban scent track</span></div>
-  <div class="wrap"><div class="footer-end"><span class="lbl">© Urban Scent Track</span><span class="lbl">Scent in. Sound on.</span></div></div>
 </footer>
 
 <span id="audio-status" class="sr-only" aria-live="polite"></span>
@@ -882,111 +536,14 @@ footer .section-top .lbl:last-child{ color:var(--on-night-2); }
 
 <script>
 (function(){
-  document.documentElement.classList.add('js');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $ = id => document.getElementById(id);
-  const nav = $('nav'), dock = $('dock'), hero = $('top');
-  const photo = $('photo'), photoLayer = $('photoLayer'), hang = $('hang'), city = $('city'), shade = $('shade'), tl = $('tl'), tr = $('tr');
-  const fades = document.querySelectorAll('.fade');
-  const ideaParts = [...document.querySelectorAll('#idea-panel > *')];
-  const parallax = [...document.querySelectorAll('[data-parallax]')];
-  const toned = [...document.querySelectorAll('[data-tone]')];
-  const PW = 1672, PH = 941, VPX = 836, VPY = 460;
-  const clamp = (v,a,b) => Math.min(Math.max(v,a),b);
-  const seg = (p,a,b) => clamp((p-a)/(b-a),0,1);
-  const easeIn = t => t*t*t, easeOut = t => 1-Math.pow(1-t,3);
-  const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
-  let vh = innerHeight;
-
-  const heroImgs = [...document.querySelectorAll('.hero-img')];
-  function measure(){
-    const vw = innerWidth; vh = innerHeight;
-    const mobile = vw < 900;
-    // 모바일: 사진을 화면 폭의 2.1배로 줄여 룸미러가 덜 크게 보이게, 위아래는 차 안 어둠으로 이어짐
-    // 데스크탑: 화면을 꽉 채우는 크기의 86%로 줄여 룸미러를 작게, 가장자리는 차 안 어둠으로 번지게
-    // 모바일: 화면 폭의 2.1배
-    const s0 = mobile ? (vw * 2.1) / PW : Math.max(vw/PW, vh/PH) * .86;
-    const ox = (vw - PW*s0)/2;
-    const oy = mobile ? Math.max(0, (vh - PH*s0) * .42) : (vh - PH*s0) * .35;
-    heroImgs.forEach(img => Object.assign(img.style, { inset:'auto', left:ox+'px', top:oy+'px', width:(PW*s0)+'px', height:(PH*s0)+'px', objectFit:'fill' }));
-    photoLayer.style.transformOrigin = city.style.transformOrigin = (ox + VPX*s0) + 'px ' + (oy + VPY*s0) + 'px';
-    // 룸미러에 샤쉐 줄이 걸리도록 (원본 사진 기준 x 826)
-    const HW = 243;
-    hang.style.width = (HW*s0) + 'px';
-    hang.style.left = (ox + (826 - .5*HW)*s0) + 'px';
-    hang.style.top = (oy + 150*s0) + 'px';   // 줄 끝이 룸미러 뒤에서 시작 → 거울 위 레이어가 줄을 덮어 실제로 걸린 것처럼
-    render();
-  }
-
-  function render(){
-    const y = scrollY, total = hero.offsetHeight - vh, p = clamp(y/total, 0, 1);
-
-    // 네비 색: 네비 아래에 있는 섹션의 톤을 따른다
-    let light = false;
-    if(y > hero.offsetHeight - 60){ for(const s of toned){ const r = s.getBoundingClientRect(); if(r.top <= 40 && r.bottom > 40){ light = s.dataset.tone === 'light'; break; } } }
-    nav.classList.toggle('tone-light', light);
-    dock.classList.toggle('show', p > .1);
-
-    if(!reduce){
-      // 히어로 → 앞유리 통과 → 도시 → The idea
-      fades.forEach(el => el.style.opacity = 1 - seg(p, 0, .1));
-      const t = easeIn(seg(p, 0, .34));
-      tl.style.transform = 'translateX(' + (-t*45) + 'vw)'; tr.style.transform = 'translateX(' + (t*45) + 'vw)';
-      tl.style.opacity = tr.style.opacity = 1 - seg(p, .06, .32);
-      const S = 1 + 1.05*easeInOut(seg(p, 0, .5)) + .14*seg(p, .5, 1);
-      photoLayer.style.transform = city.style.transform = 'scale(' + S + ')';
-      photoLayer.style.opacity = 1 - seg(p, .2, .4);
-      shade.style.opacity = easeOut(seg(p, .46, .64));
-      ideaParts.forEach((el, i) => {
-        const a = easeOut(seg(p, .56 + i*.04, .72 + i*.04));
-        el.style.opacity = a; el.style.transform = 'translateY(' + ((1-a)*30) + 'px)';
-      });
-
-      // 샤쉐: 스크롤에 따라 살짝 떠오름
-      parallax.forEach(el => {
-        const r = el.parentElement.getBoundingClientRect();
-        const k = clamp((vh - r.top) / (vh + r.height), 0, 1);
-        el.style.transform = 'translateY(' + ((.5 - k) * 70) + 'px)';
-      });
-    }
-  }
-  let ticking = false;
-  addEventListener('scroll', () => { if(!ticking){ requestAnimationFrame(() => { render(); ticking = false; }); ticking = true; } }, { passive:true });
-  addEventListener('resize', measure);
-  measure();
-
-  // 등장
-  // 푸터: 줄 단위·글자 단위 등장 준비
-  document.querySelectorAll('.lines').forEach(el => {
-    const parts = el.innerHTML.split(/<br\s*\/?>/i);
-    el.innerHTML = parts.map((h, i) => '<span class="ln"><span style="--i:' + i + '">' + h.trim() + '</span></span>').join('');
-  });
-  const wm = document.querySelector('.wordmark > span');
-  if(wm){ wm.innerHTML = [...wm.textContent].map((c, i) => c === ' ' ? ' ' : '<span class="ch" style="--i:' + i + '">' + c + '</span>').join(''); }
-  const rv = document.querySelectorAll('.rv, .lines, .wordmark');
-  if('IntersectionObserver' in window && !reduce){
-    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin:'0px 0px -10% 0px' });
-    rv.forEach(el => io.observe(el));
-  } else rv.forEach(el => el.classList.add('in'));
-
-  // 맨 아래 워드마크를 가로폭에 맞춤
-  const mark = document.querySelector('.wordmark');
-  function fit(){
-    const cs = getComputedStyle(mark); mark.style.fontSize = '100px';
-    const avail = mark.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const w = mark.firstElementChild.getBoundingClientRect().width;
-    if(w > 0) mark.style.fontSize = Math.floor(100 * avail / w * .98) + 'px';
-  }
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
-  addEventListener('resize', fit);
-
-  // 사운드
-  const audio = $('theme-audio'), btn = $('audio-toggle'), status = $('audio-status');
-  btn.addEventListener('click', () => {
-    if(audio.paused){ audio.play().then(() => { btn.setAttribute('aria-pressed','true'); btn.setAttribute('aria-label','브랜드 음악 일시정지'); status.textContent = '브랜드 음악 재생 중'; }).catch(() => {}); }
+  var dock = document.getElementById('dock'), hero = document.getElementById('top');
+  function onScroll(){ dock.classList.toggle('show', scrollY > hero.offsetHeight * .6); }
+  addEventListener('scroll', onScroll, { passive:true }); onScroll();
+  var audio = document.getElementById('theme-audio'), btn = document.getElementById('audio-toggle'), status = document.getElementById('audio-status');
+  btn.addEventListener('click', function(){
+    if(audio.paused){ audio.play().then(function(){ btn.setAttribute('aria-pressed','true'); btn.setAttribute('aria-label','브랜드 음악 일시정지'); status.textContent = '브랜드 음악 재생 중'; }).catch(function(){}); }
     else { audio.pause(); btn.setAttribute('aria-pressed','false'); btn.setAttribute('aria-label','브랜드 음악 재생'); status.textContent = '브랜드 음악 일시정지'; }
   });
 })();
 </script>
-
 </body></html>
